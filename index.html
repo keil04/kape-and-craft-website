@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kape & Craft | Artisanal Philippine Coffee Roastery</title>
+  
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: {
+              950: '#1A110B',
+              900: '#2A1B12',
+              800: '#3D281B',
+              700: '#543928',
+              600: '#6E4D37',
+            },
+            cream: {
+              50: '#FDFBF7',
+              100: '#F7F2E9',
+              200: '#EDE3D3',
+              300: '#DFD0B8',
+            },
+            terracotta: {
+              500: '#C86D51',
+              600: '#B0573C',
+              700: '#91432B',
+            },
+            sage: {
+              100: '#E5ECE7',
+              500: '#6B8A7A',
+              600: '#536E60',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'warm': '0 10px 30px -10px rgba(42, 27, 18, 0.12)',
+            'warm-lg': '0 20px 40px -15px rgba(42, 27, 18, 0.2)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom subtle scrollbar and micro-animations */
+    body {
+      background-color: #FDFBF7;
+      color: #2A1B12;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Hide scrollbar for category pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta-500 selection:text-white overflow-x-hidden">
+
+  <!-- ==================== STICKY GLASSMORPHIC NAVBAR ==================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-cream-50/85 backdrop-blur-md border-b border-espresso-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 group shrink-0">
+          <div class="w-10 h-10 rounded-full bg-espresso-900 text-cream-50 flex items-center justify-center shadow-warm group-hover:bg-terracotta-500 transition-colors duration-300">
+            <!-- Custom SVG Coffee Cherry / Cup Emblem -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+              <line x1="6" y1="2" x2="6" y2="4" />
+              <line x1="10" y1="2" x2="10" y2="4" />
+              <line x1="14" y1="2" x2="14" y2="4" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-editorial text-2xl font-bold tracking-tight text-espresso-900 block leading-none">Kape & Craft</span>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-espresso-600 font-semibold">Small-Batch Roastery</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-espresso-800">
+          <a href="#catalog" class="hover:text-terracotta-500 transition-colors">Menu & Beans</a>
+          <a href="#quiz-section" class="hover:text-terracotta-500 transition-colors">Roast Quiz</a>
+          <a href="#brew-guide" class="hover:text-terracotta-500 transition-colors">Brew Guide</a>
+          <a href="#our-story" class="hover:text-terracotta-500 transition-colors">Our Story</a>
+          <a href="#visit" class="hover:text-terracotta-500 transition-colors">Visit</a>
+        </nav>
+
+        <!-- Search & Cart Actions -->
+        <div class="flex items-center gap-3">
+          <!-- Search Input -->
+          <div class="relative hidden sm:block">
+            <input 
+              type="text" 
+              id="navSearchInput"
+              placeholder="Search beans, notes..." 
+              oninput="handleSearch(this.value)"
+              class="w-44 lg:w-56 pl-9 pr-4 py-2 text-xs bg-cream-100/90 border border-espresso-900/15 rounded-full text-espresso-900 placeholder-espresso-600/70 focus:outline-none focus:ring-2 focus:ring-terracotta-500/40 focus:border-terracotta-500 transition-all"
+            />
+            <svg class="w-4 h-4 text-espresso-600 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </div>
+
+          <!-- Cart Drawer Trigger -->
+          <button 
+            onclick="toggleCart(true)" 
+            aria-label="Open shopping cart"
+            class="relative flex items-center gap-2 px-4 py-2.5 rounded-full bg-espresso-900 text-cream-50 hover:bg-espresso-800 active:scale-95 transition-all shadow-warm cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+            <span class="text-xs font-semibold hidden sm:inline">Cart</span>
+            <span id="cartBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-bold rounded-full bg-terracotta-500 text-white">0</span>
+          </button>
+
+          <!-- Mobile Menu Toggle -->
+          <button 
+            onclick="toggleMobileMenu()" 
+            aria-label="Toggle Menu"
+            class="md:hidden p-2.5 rounded-full bg-cream-100 text-espresso-900 hover:bg-cream-200 transition-colors"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden bg-cream-50 border-t border-espresso-900/10 px-4 pt-3 pb-5 space-y-3 shadow-warm-lg">
+      <div class="relative sm:hidden">
+        <input 
+          type="text" 
+          placeholder="Search beans, tasting notes..." 
+          oninput="handleSearch(this.value)"
+          class="w-full pl-9 pr-4 py-2.5 text-sm bg-cream-100 border border-espresso-900/15 rounded-full text-espresso-900 focus:outline-none focus:border-terracotta-500"
+        />
+        <svg class="w-4 h-4 text-espresso-600 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+      </div>
+      <div class="flex flex-col space-y-2 text-sm font-medium text-espresso-900">
+        <a href="#catalog" onclick="toggleMobileMenu()" class="py-2 px-3 rounded-xl hover:bg-cream-100">Menu & Beans</a>
+        <a href="#quiz-section" onclick="toggleMobileMenu()" class="py-2 px-3 rounded-xl hover:bg-cream-100">Find Your Roast Quiz</a>
+        <a href="#brew-guide" onclick="toggleMobileMenu()" class="py-2 px-3 rounded-xl hover:bg-cream-100">Interactive Brew Guide</a>
+        <a href="#our-story" onclick="toggleMobileMenu()" class="py-2 px-3 rounded-xl hover:bg-cream-100">Our Story</a>
+        <a href="#visit" onclick="toggleMobileMenu()" class="py-2 px-3 rounded-xl hover:bg-cream-100">Visit Cafe</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== FULL-BLEED HERO SECTION ==================== -->
+  <section class="relative min-h-[92vh] flex items-center pt-20 overflow-hidden bg-espresso-950">
+    <!-- Background High-Res Photography with Rich Gradient Overlay -->
+    <div class="absolute inset-0 z-0">
+      <img 
+        src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1920&q=85" 
+        onerror="this.src='https://placehold.co/1920x1080/2A1B12/FDFBF7?text=Kape+%26+Craft+Roastery'"
+        alt="Artisanal pour over coffee brewing in warm morning light" 
+        class="w-full h-full object-cover object-center opacity-55 scale-105"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-espresso-950/95 via-espresso-950/75 to-espresso-950/35"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-espresso-950 via-transparent to-espresso-950/40"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-7 text-cream-50">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-cream-50/10 backdrop-blur-md border border-cream-50/15 text-xs font-medium tracking-wider uppercase text-cream-200">
+            <span class="w-2 h-2 rounded-full bg-terracotta-500 animate-pulse"></span>
+            Freshly Roasted Daily in Small Batches
+          </div>
+
+          <h1 class="font-editorial text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[1.05] tracking-tight">
+            Crafted from <span class="italic text-terracotta-500 font-normal">Highland</span> Harvests to Your Morning Ritual.
+          </h1>
+
+          <p class="text-base sm:text-lg text-cream-200/90 max-w-xl leading-relaxed font-normal">
+            Direct-trade Philippine single origins and meticulously dialed-in espresso blends. Roasted to highlight natural sweetness, velvety body, and unforgettable clarity.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#catalog" class="px-7 py-4 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm tracking-wide shadow-warm-lg hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2">
+              Explore Single Origins
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+            <button onclick="openQuizModal()" class="px-7 py-4 rounded-full bg-cream-50/10 hover:bg-cream-50/20 backdrop-blur-md border border-cream-50/25 text-cream-50 font-semibold text-sm tracking-wide transition-all duration-300 flex items-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4 text-terracotta-500" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+              </svg>
+              Take the Coffee Quiz
+            </button>
+          </div>
+
+          <!-- Trust / Origin Metrics -->
+          <div class="grid grid-cols-3 gap-6 pt-6 border-t border-cream-50/15 max-w-lg">
+            <div>
+              <p class="font-editorial text-3xl font-bold text-cream-50">1,650m</p>
+              <p class="text-xs text-cream-300 mt-0.5">Cordillera Elevation</p>
+            </div>
+            <div>
+              <p class="font-editorial text-3xl font-bold text-cream-50">48 Hrs</p>
+              <p class="text-xs text-cream-300 mt-0.5">Roast-to-Doorstep</p>
+            </div>
+            <div>
+              <p class="font-editorial text-3xl font-bold text-cream-50">88.5+</p>
+              <p class="text-xs text-cream-300 mt-0.5">SCA Cupping Score</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Floating Roaster's Spotlight Card -->
+        <div class="lg:col-span-5 hidden lg:block">
+          <div class="animate-float bg-cream-50/95 backdrop-blur-xl rounded-3xl p-6 shadow-warm-lg border border-cream-200 max-w-sm ml-auto text-espresso-900">
+            <div class="relative rounded-2xl overflow-hidden h-52 mb-5">
+              <img 
+                src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80" 
+                onerror="this.src='https://placehold.co/600x400/543928/FDFBF7?text=Benguet+Peaberry'"
+                alt="Freshly pulled espresso crema" 
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-espresso-900/85 text-cream-50 text-[11px] font-semibold tracking-wide">
+                Roaster's Pick • Micro-Lot
+              </span>
+            </div>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="font-editorial text-2xl font-bold text-espresso-900">Mt. Apo Honey Process</h3>
+                <p class="text-xs text-espresso-600 mt-0.5">Davao del Sur • Medium-Light Roast</p>
+              </div>
+              <span class="text-lg font-bold text-terracotta-600">₱620</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              <span class="px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-600 text-[11px] font-medium">Wild Honey</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-cream-200 text-espresso-800 text-[11px] font-medium">Calamansi Blossom</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-cream-200 text-espresso-800 text-[11px] font-medium">Cacao Nib</span>
+            </div>
+            <button onclick="openProductModal(1)" class="mt-5 w-full py-3 rounded-xl bg-espresso-900 hover:bg-terracotta-500 text-cream-50 text-xs font-semibold tracking-wide transition-colors cursor-pointer">
+              Customize Grind & Add to Bag
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE PRODUCT CATALOG ==================== -->
+  <section id="catalog" class="py-20 lg:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta-600">Small-Batch Offerings</span>
+        <h2 class="font-editorial text-4xl sm:text-5xl font-bold text-espresso-900 mt-2">Curated Beans, Brews & Gear</h2>
+      </div>
+      <p class="text-sm text-espresso-700 max-w-md">
+        Select your preferred grind size tailored to your home brewer—or order whole bean for peak aromatic preservation.
+      </p>
+    </div>
+
+    <!-- Category Filter Tabs & Active Search Indicator -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-espresso-900/10">
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="filterCategory('All')" data-cat="All" class="cat-btn active px-5 py-2.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap bg-espresso-900 text-cream-50 shadow-warm cursor-pointer">
+          All Offerings (8)
+        </button>
+        <button onclick="filterCategory('Single Origin Beans')" data-cat="Single Origin Beans" class="cat-btn px-5 py-2.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap bg-cream-100 text-espresso-800 hover:bg-cream-200 cursor-pointer">
+          Single Origin Beans
+        </button>
+        <button onclick="filterCategory('Espresso & Dark')" data-cat="Espresso & Dark" class="cat-btn px-5 py-2.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap bg-cream-100 text-espresso-800 hover:bg-cream-200 cursor-pointer">
+          Espresso & Dark
+        </button>
+        <button onclick="filterCategory('Cold Brew & RTD')" data-cat="Cold Brew & RTD" class="cat-btn px-5 py-2.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap bg-cream-100 text-espresso-800 hover:bg-cream-200 cursor-pointer">
+          Cold Brew & RTD
+        </button>
+        <button onclick="filterCategory('Brew Gear')" data-cat="Brew Gear" class="cat-btn px-5 py-2.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap bg-cream-100 text-espresso-800 hover:bg-cream-200 cursor-pointer">
+          Brew Gear
+        </button>
+      </div>
+
+      <div id="searchStatus" class="hidden items-center gap-2 text-xs text-espresso-700 bg-cream-100 px-3.5 py-2 rounded-full">
+        <span>Showing results for: <strong id="searchQueryText" class="text-espresso-900"></strong></span>
+        <button onclick="clearSearch()" class="text-terracotta-600 hover:underline font-semibold ml-1 cursor-pointer">Clear</button>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 mt-10">
+      <!-- Products injected dynamically via JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyCatalogState" class="hidden text-center py-16 bg-cream-100/60 rounded-3xl mt-8 border border-espresso-900/10">
+      <p class="font-editorial text-3xl font-semibold text-espresso-900">No roasts matched your search</p>
+      <p class="text-sm text-espresso-600 mt-2">Try searching for flavor notes like "chocolate", "honey", or reset your filters.</p>
+      <button onclick="resetAllFilters()" class="mt-5 px-6 py-2.5 rounded-full bg-espresso-900 text-cream-50 text-xs font-semibold hover:bg-terracotta-500 transition-colors cursor-pointer">
+        Show All Products
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE COFFEE MATCHER QUIZ SECTION ==================== -->
+  <section id="quiz-section" class="py-20 bg-espresso-900 text-cream-50 relative overflow-hidden">
+    <!-- Subtle Decorative Background Circles -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-terracotta-500/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-sage-500/10 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta-500">Personalized Palate Matcher</span>
+        <h2 class="font-editorial text-4xl sm:text-5xl font-bold mt-2">Not Sure Which Roast Suits You?</h2>
+        <p class="text-sm sm:text-base text-cream-200/85 mt-3">
+          Answer three quick questions about your brewing ritual and flavor cravings—our head roaster algorithm will pair you with your ideal bag.
+        </p>
+      </div>
+
+      <!-- Embedded Interactive Quiz Card -->
+      <div id="inlineQuizContainer" class="bg-cream-50 text-espresso-900 rounded-3xl p-6 sm:p-10 shadow-warm-lg border border-cream-200">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE BREW TIMER & RATIO CALCULATOR ==================== -->
+  <section id="brew-guide" class="py-20 lg:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta-600">Barista Precision at Home</span>
+      <h2 class="font-editorial text-4xl sm:text-5xl font-bold text-espresso-900 mt-2">Interactive Brew Ratio & Timer</h2>
+      <p class="text-sm sm:text-base text-espresso-700 mt-3">
+        Dial in your exact coffee-to-water ratio and follow guided bloom and pour phases for cafe-caliber extraction every morning.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+      
+      <!-- Left: Method & Ratio Calculator -->
+      <div class="lg:col-span-6 bg-cream-100/80 rounded-3xl p-6 sm:p-8 border border-espresso-900/10 flex flex-col justify-between">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-3">1. Choose Brew Method</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-8">
+            <button onclick="selectBrewMethod('v60')" data-brew="v60" class="brew-method-btn active py-3 px-3 rounded-2xl text-xs font-semibold bg-espresso-900 text-cream-50 shadow-warm transition-all cursor-pointer">
+              V60 Pour Over
+            </button>
+            <button onclick="selectBrewMethod('french')" data-brew="french" class="brew-method-btn py-3 px-3 rounded-2xl text-xs font-semibold bg-cream-50 text-espresso-800 border border-espresso-900/10 hover:bg-cream-200 transition-all cursor-pointer">
+              French Press
+            </button>
+            <button onclick="selectBrewMethod('aeropress')" data-brew="aeropress" class="brew-method-btn py-3 px-3 rounded-2xl text-xs font-semibold bg-cream-50 text-espresso-800 border border-espresso-900/10 hover:bg-cream-200 transition-all cursor-pointer">
+              AeroPress
+            </button>
+            <button onclick="selectBrewMethod('espresso')" data-brew="espresso" class="brew-method-btn py-3 px-3 rounded-2xl text-xs font-semibold bg-cream-50 text-espresso-800 border border-espresso-900/10 hover:bg-cream-200 transition-all cursor-pointer">
+              Espresso
+            </button>
+          </div>
+
+          <!-- Coffee Dose Slider -->
+          <div class="mb-8">
+            <div class="flex justify-between items-center mb-2">
+              <label for="coffeeDoseSlider" class="text-xs font-bold uppercase tracking-wider text-espresso-700">2. Adjust Coffee Dose</label>
+              <span class="text-sm font-bold text-terracotta-600"><span id="doseDisplay">18</span>g Coffee (<span id="cupsDisplay">1 Cup</span>)</span>
+            </div>
+            <input 
+              type="range" 
+              id="coffeeDoseSlider" 
+              min="12" 
+              max="60" 
+              step="2" 
+              value="18" 
+              oninput="updateBrewCalculation()"
+              class="w-full accent-terracotta-500 h-2 bg-cream-300 rounded-lg cursor-pointer"
+            />
+            <div class="flex justify-between text-[11px] text-espresso-600 mt-1.5">
+              <span>12g (Solo)</span>
+              <span>30g (2 Cups)</span>
+              <span>60g (Carafe)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calculated Recipe Output Cards -->
+        <div class="grid grid-cols-3 gap-3 bg-cream-50 p-4 rounded-2xl border border-espresso-900/10 shadow-sm">
+          <div class="text-center p-2">
+            <span class="text-[11px] uppercase tracking-wider text-espresso-600 block">Coffee Dose</span>
+            <span id="calcCoffeeGrams" class="font-editorial text-3xl font-bold text-espresso-900">18g</span>
+            <span id="calcGrindTip" class="text-[11px] text-sage-600 font-medium block mt-0.5">Medium-Fine</span>
+          </div>
+          <div class="text-center p-2 border-x border-espresso-900/10">
+            <span class="text-[11px] uppercase tracking-wider text-espresso-600 block">Total Water</span>
+            <span id="calcWaterGrams" class="font-editorial text-3xl font-bold text-terracotta-600">288ml</span>
+            <span id="calcRatioLabel" class="text-[11px] text-espresso-600 font-medium block mt-0.5">1:16 Ratio</span>
+          </div>
+          <div class="text-center p-2">
+            <span class="text-[11px] uppercase tracking-wider text-espresso-600 block">Water Temp</span>
+            <span id="calcWaterTemp" class="font-editorial text-3xl font-bold text-espresso-900">93°C</span>
+            <span id="calcTargetTime" class="text-[11px] text-espresso-600 font-medium block mt-0.5">2:45 Total</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live Guided Countdown Timer -->
+      <div class="lg:col-span-6 bg-espresso-950 text-cream-50 rounded-3xl p-6 sm:p-8 shadow-warm-lg flex flex-col justify-between relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-terracotta-500 font-bold">Live Extraction Guide</span>
+            <h3 id="timerMethodTitle" class="font-editorial text-2xl font-semibold mt-0.5">V60 Pour Over Recipe</h3>
+          </div>
+          <span id="timerPhaseBadge" class="px-3 py-1 rounded-full bg-cream-50/10 text-cream-200 text-xs font-medium">
+            Ready to Brew
+          </span>
+        </div>
+
+        <!-- Circular / Digital Timer Display -->
+        <div class="my-8 text-center">
+          <div id="timerClockDisplay" class="font-editorial text-7xl sm:text-8xl font-bold tracking-tight text-cream-50 tabular-nums">
+            00:00
+          </div>
+          <p id="timerStepInstruction" class="text-sm sm:text-base text-cream-200 mt-3 max-w-md mx-auto min-h-[48px] flex items-center justify-center bg-cream-50/5 rounded-2xl px-4 py-2.5 border border-cream-50/10">
+            Rinse paper filter with hot water, add 18g coffee, and press Start.
+          </p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 bg-cream-50/10 rounded-full overflow-hidden mb-6">
+          <div id="timerProgressBar" class="h-full bg-terracotta-500 transition-all duration-500 w-0"></div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex items-center justify-center gap-4">
+          <button id="timerStartBtn" onclick="toggleBrewTimer()" class="flex-1 py-3.5 px-6 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm transition-all shadow-warm cursor-pointer">
+            Start Brew Timer
+          </button>
+          <button onclick="resetBrewTimer()" class="py-3.5 px-6 rounded-full bg-cream-50/10 hover:bg-cream-50/20 text-cream-50 font-semibold text-sm transition-all cursor-pointer">
+            Reset
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== OUR STORY & DIRECT TRADE ETHOS ==================== -->
+  <section id="our-story" class="py-20 bg-cream-100/70 border-y border-espresso-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+          <img 
+            src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?auto=format&fit=crop&w=800&q=80" 
+            onerror="this.src='https://placehold.co/600x750/3D281B/FDFBF7?text=Small+Batch+Roasting'"
+            alt="Roaster inspecting freshly roasted coffee beans" 
+            class="rounded-3xl h-72 sm:h-80 w-full object-cover shadow-warm"
+          />
+          <img 
+            src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=80" 
+            onerror="this.src='https://placehold.co/600x750/543928/FDFBF7?text=Latte+Art+Craft'"
+            alt="Barista pouring silky microfoam latte art" 
+            class="rounded-3xl h-72 sm:h-80 w-full object-cover shadow-warm mt-8"
+          />
+        </div>
+        <div class="lg:col-span-6 space-y-6">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta-600">Seed to Cup Transparency</span>
+          <h2 class="font-editorial text-4xl sm:text-5xl font-bold text-espresso-900 leading-tight">
+            Honoring Philippine Highland Terroir & Slow Roasting.
+          </h2>
+          <p class="text-espresso-700 leading-relaxed text-sm sm:text-base">
+            Founded in 2021, <strong>Kape & Craft</strong> partners directly with smallholder farming communities across Benguet, Sagada, and Mount Apo. By paying 35% above fair-trade baselines for meticulously sorted ripe cherries, we empower growers to experiment with honey and anaerobic fermentation.
+          </p>
+          <div class="grid sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-cream-50 border border-espresso-900/10">
+              <h4 class="font-editorial text-xl font-bold text-espresso-900">100% Traceable Lots</h4>
+              <p class="text-xs text-espresso-600 mt-1">Every bag lists the exact farm elevation, varietal, harvest month, and roast date.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-cream-50 border border-espresso-900/10">
+              <h4 class="font-editorial text-xl font-bold text-espresso-900">Eco-Compostable Bags</h4>
+              <p class="text-xs text-espresso-600 mt-1">Nitrogen-flushed valves inside plant-based kraft pouches keep beans peak-fresh.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CUSTOMER REVIEWS ==================== -->
+  <section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta-600">Community Love</span>
+        <h2 class="font-editorial text-4xl font-bold text-espresso-900 mt-1">What Fellow Coffee Lovers Say</h2>
+      </div>
+      <div class="flex items-center gap-2 text-sm font-semibold text-espresso-800">
+        <span class="text-terracotta-500 text-lg">★★★★★</span>
+        <span>4.9 / 5.0 across 640+ verified orders</span>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-cream-100/70 p-7 rounded-3xl border border-espresso-900/10 flex flex-col justify-between">
+        <div>
+          <div class="text-terracotta-500 text-sm mb-3">★★★★★</div>
+          <p class="text-sm text-espresso-800 leading-relaxed italic">
+            "The Mt. Apo Honey Process blew me away on my V60. You genuinely taste sweet calamansi blossom and raw honey as it cools down. Arrived just 2 days after roasting!"
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-espresso-900/10 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-espresso-900 text-cream-50 flex items-center justify-center font-bold text-xs">MR</div>
+          <div>
+            <p class="text-xs font-bold text-espresso-900">Marco Reyes</p>
+            <p class="text-[11px] text-espresso-600">Home Barista • Makati</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-cream-100/70 p-7 rounded-3xl border border-espresso-900/10 flex flex-col justify-between">
+        <div>
+          <div class="text-terracotta-500 text-sm mb-3">★★★★★</div>
+          <p class="text-sm text-espresso-800 leading-relaxed italic">
+            "Velvet Espresso Blend is now our household staple. Thick tiger-striped crema and zero bitterness—it cuts through oat milk like melted dark chocolate."
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-espresso-900/10 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-terracotta-500 text-white flex items-center justify-center font-bold text-xs">CL</div>
+          <div>
+            <p class="text-xs font-bold text-espresso-900">Camille Lim</p>
+            <p class="text-[11px] text-espresso-600">Architect • Bacolod City</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-cream-100/70 p-7 rounded-3xl border border-espresso-900/10 flex flex-col justify-between">
+        <div>
+          <div class="text-terracotta-500 text-sm mb-3">★★★★★</div>
+          <p class="text-sm text-espresso-800 leading-relaxed italic">
+            "Took the Roast Quiz and it matched me with Sagada Washed Arabica. Clean, tea-like, and super comforting for afternoon work sessions. Love the brew timer too!"
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-espresso-900/10 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-sage-600 text-white flex items-center justify-center font-bold text-xs">JT</div>
+          <div>
+            <p class="text-xs font-bold text-espresso-900">Jomar Tan</p>
+            <p class="text-[11px] text-espresso-600">Product Designer • Cebu</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER & VISIT INFO ==================== -->
+  <footer id="visit" class="bg-espresso-950 text-cream-200 pt-20 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-cream-50/10">
+        
+        <!-- Brand Column -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-terracotta-500 text-white flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+              </svg>
+            </div>
+            <span class="font-editorial text-2xl font-bold text-cream-50">Kape & Craft</span>
+          </div>
+          <p class="text-sm text-cream-300/80 leading-relaxed">
+            Artisanal micro-roastery celebrating Philippine single-origin coffees, slow brewing, and warm hospitality.
+          </p>
+          <p class="text-xs text-cream-300/70">
+            <strong>Flagship Roastery & Tasting Bar:</strong><br/>
+            142 Lacson Street, Mandalagan, Bacolod City<br/>
+            Open Daily: 7:00 AM – 9:00 PM
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="lg:col-span-2 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-cream-50">Explore</h4>
+          <ul class="space-y-2.5 text-sm text-cream-300/80">
+            <li><a href="#catalog" class="hover:text-terracotta-500 transition-colors">Single Origins</a></li>
+            <li><a href="#catalog" class="hover:text-terracotta-500 transition-colors">Espresso Blends</a></li>
+            <li><a href="#quiz-section" class="hover:text-terracotta-500 transition-colors">Roast Matcher Quiz</a></li>
+            <li><a href="#brew-guide" class="hover:text-terracotta-500 transition-colors">Brew Calculator</a></li>
+          </ul>
+        </div>
+
+        <!-- Wholesale & Support -->
+        <div class="lg:col-span-2 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-cream-50">Roastery</h4>
+          <ul class="space-y-2.5 text-sm text-cream-300/80">
+            <li><a href="#our-story" class="hover:text-terracotta-500 transition-colors">Farm Partners</a></li>
+            <li><a href="#visit" class="hover:text-terracotta-500 transition-colors">Cafe Wholesale</a></li>
+            <li><a href="#brew-guide" class="hover:text-terracotta-500 transition-colors">Grind Size Guide</a></li>
+            <li><span class="text-terracotta-500 font-medium">Promo: FIRSTBREW</span></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter Signup -->
+        <div class="lg:col-span-4 space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-cream-50">Join the Harvest Dispatch</h4>
+          <p class="text-sm text-cream-300/80">
+            Get first access to limited micro-lots, brew guides, and <strong>10% off</strong> your first order with code <span class="text-terracotta-500 font-semibold">FIRSTBREW</span>.
+          </p>
+          <form onsubmit="handleNewsletterSubmit(event)" class="flex gap-2">
+            <input 
+              type="email" 
+              id="newsletterEmail"
+              required
+              placeholder="you@example.com" 
+              class="flex-1 px-4 py-3 rounded-full bg-cream-50/10 border border-cream-50/15 text-sm text-cream-50 placeholder-cream-300/50 focus:outline-none focus:border-terracotta-500"
+            />
+            <button type="submit" class="px-6 py-3 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold tracking-wide transition-colors shrink-0 cursor-pointer">
+              Subscribe
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-cream-300/60 gap-4">
+        <p>© 2026 Kape & Craft Roastery. Crafted with passion for specialty coffee.</p>
+        <p>Freshly Roasted • Direct Trade • Philippine Origin</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PRODUCT CUSTOMIZER / QUICK-VIEW MODAL ==================== -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso-950/70 backdrop-blur-sm">
+    <div class="bg-cream-50 rounded-3xl max-w-2xl w-full overflow-hidden shadow-warm-lg border border-cream-200 animate-fade-up relative">
+      <button onclick="closeProductModal()" aria-label="Close modal" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-cream-50/90 text-espresso-900 hover:bg-terracotta-500 hover:text-white flex items-center justify-center shadow-sm transition-colors cursor-pointer">
+        ✕
+      </button>
+      <div id="productModalBody" class="grid md:grid-cols-2">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== COFFEE QUIZ MODAL (Triggered from Hero CTA) ==================== -->
+  <div id="quizModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso-950/75 backdrop-blur-sm">
+    <div class="bg-cream-50 text-espresso-900 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-warm-lg border border-cream-200 animate-fade-up relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeQuizModal()" aria-label="Close quiz" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-cream-100 text-espresso-900 hover:bg-terracotta-500 hover:text-white flex items-center justify-center transition-colors cursor-pointer">
+        ✕
+      </button>
+      <div id="modalQuizContainer"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OUT SHOPPING CART DRAWER ==================== -->
+  <div id="cartOverlay" onclick="toggleCart(false)" class="fixed inset-0 z-50 hidden bg-espresso-950/60 backdrop-blur-xs transition-opacity"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-cream-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col border-l border-espresso-900/10">
+    <!-- Cart Header -->
+    <div class="px-6 py-5 border-b border-espresso-900/10 flex items-center justify-between bg-cream-100/60">
+      <div>
+        <h3 class="font-editorial text-2xl font-bold text-espresso-900">Your Coffee Bag</h3>
+        <p class="text-xs text-espresso-600">Free nationwide shipping on orders over ₱1,500</p>
+      </div>
+      <button onclick="toggleCart(false)" class="w-9 h-9 rounded-full bg-cream-200/70 hover:bg-espresso-900 hover:text-cream-50 text-espresso-900 flex items-center justify-center transition-colors cursor-pointer">
+        ✕
+      </button>
+    </div>
+
+    <!-- Cart Items Container -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Rendered via JS -->
+    </div>
+
+    <!-- Cart Footer (Promo Code + Totals + Checkout) -->
+    <div id="cartFooter" class="p-6 border-t border-espresso-900/10 bg-cream-100/70 space-y-4">
+      <!-- Promo Code Input -->
+      <div>
+        <div class="flex gap-2">
+          <input 
+            type="text" 
+            id="promoCodeInput" 
+            placeholder="Promo code (try FIRSTBREW)" 
+            class="flex-1 px-3.5 py-2 text-xs rounded-xl bg-cream-50 border border-espresso-900/15 text-espresso-900 uppercase focus:outline-none focus:border-terracotta-500"
+          />
+          <button onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-espresso-800 hover:bg-espresso-900 text-cream-50 text-xs font-semibold transition-colors cursor-pointer">
+            Apply
+          </button>
+        </div>
+        <p id="promoFeedback" class="text-[11px] mt-1.5 hidden"></p>
+      </div>
+
+      <!-- Price Breakdown -->
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-espresso-700">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">₱0</span>
+        </div>
+        <div id="discountRow" class="hidden justify-between text-sage-600 font-medium">
+          <span>Promo Discount (10%)</span>
+          <span id="cartDiscount">-₱0</span>
+        </div>
+        <div class="flex justify-between text-espresso-700">
+          <span>Shipping</span>
+          <span id="cartShipping">₱100</span>
+        </div>
+        <div class="flex justify-between text-base font-bold text-espresso-900 pt-2 border-t border-espresso-900/10">
+          <span>Total</span>
+          <span id="cartTotal">₱0</span>
+        </div>
+      </div>
+
+      <button id="checkoutBtn" onclick="openCheckoutModal()" class="w-full py-3.5 rounded-full bg-terracotta-500 hover:bg-terracotta-600 disabled:opacity-40 text-white font-semibold text-sm shadow-warm transition-all cursor-pointer">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== SIMULATED CHECKOUT & RECEIPT MODAL ==================== -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso-950/75 backdrop-blur-sm">
+    <div class="bg-cream-50 text-espresso-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-warm-lg border border-cream-200 animate-fade-up relative max-h-[92vh] overflow-y-auto">
+      <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-cream-100 hover:bg-espresso-900 hover:text-cream-50 flex items-center justify-center transition-colors cursor-pointer">
+        ✕
+      </button>
+      <div id="checkoutContent">
+        <!-- Form or Confirmation Receipt rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-4">
+    <div class="bg-espresso-900 text-cream-50 px-5 py-3 rounded-full shadow-warm-lg border border-cream-50/15 flex items-center gap-2.5 text-xs font-medium">
+      <span class="w-2 h-2 rounded-full bg-terracotta-500"></span>
+      <span id="toastMessage">Added to your coffee bag</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    // -------------------- 1. PRODUCT CATALOG DATA --------------------
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "Mt. Apo Honey Process",
+        category: "Single Origin Beans",
+        price: 620,
+        weight: "250g",
+        roastLevel: 2, // 1=Light, 2=Med-Light, 3=Medium, 4=Med-Dark, 5=Dark
+        roastLabel: "Medium-Light",
+        origin: "Davao del Sur • 1,550 MASL",
+        notes: ["Wild Honey", "Calamansi Blossom", "Cacao Nib"],
+        image: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=800&q=80",
+        description: "Sun-dried with golden mucilage intact on raised African beds, yielding syrupy body and bright Philippine citrus aromatics.",
+        isCoffeeBean: true
+      },
+      {
+        id: 2,
+        name: "Velvet Espresso Blend",
+        category: "Espresso & Dark",
+        price: 580,
+        weight: "250g",
+        roastLevel: 4,
+        roastLabel: "Medium-Dark",
+        origin: "Benguet & Brazil Cerrado",
+        notes: ["Dark Chocolate", "Toasted Hazelnut", "Molasses"],
+        image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80",
+        description: "Our flagship house espresso crafted for dense, tiger-striped crema and rich chocolate depth that shines black or with silky milk.",
+        isCoffeeBean: true
+      },
+      {
+        id: 3,
+        name: "Sagada Washed Arabica",
+        category: "Single Origin Beans",
+        price: 590,
+        weight: "250g",
+        roastLevel: 2,
+        roastLabel: "Light-Medium",
+        origin: "Mountain Province • 1,650 MASL",
+        notes: ["Red Apple", "Jasmine Tea", "Brown Sugar"],
+        image: "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=800&q=80",
+        description: "High-altitude Typica and Bourbon varietals washed in crisp mountain spring water for crystalline sweetness and floral elegance.",
+        isCoffeeBean: true
+      },
+      {
+        id: 4,
+        name: "Cold Brew Reserve Concentrate",
+        category: "Cold Brew & RTD",
+        price: 340,
+        weight: "500ml Bottle",
+        roastLevel: 3,
+        roastLabel: "Medium",
+        origin: "Atok, Benguet • 18-Hr Steep",
+        notes: ["Fudge Brownie", "Vanilla Bean", "Smooth Malt"],
+        image: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=80",
+        description: "Slow-steeped in cold filtered water for 18 hours. Low acidity and bold chocolate sweetness—just pour over ice and dilute 1:1.",
+        isCoffeeBean: false
+      },
+      {
+        id: 5,
+        name: "Muscovado Caramel Latte RTD",
+        category: "Cold Brew & RTD",
+        price: 195,
+        weight: "330ml Glass Bottle",
+        roastLevel: 4,
+        roastLabel: "Medium-Dark",
+        origin: "Negros Muscovado & Espresso",
+        notes: ["Salted Caramel", "Creamy Milk", "Roasted Espresso"],
+        image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80",
+        description: "Double-shot Velvet Espresso shaken with artisanal Negros organic muscovado syrup and fresh farm milk. Ready to chill and sip.",
+        isCoffeeBean: false
+      },
+      {
+        id: 6,
+        name: "Midnight Barako Dark Roast",
+        category: "Espresso & Dark",
+        price: 540,
+        weight: "250g",
+        roastLevel: 5,
+        roastLabel: "Dark Roast",
+        origin: "Lipa, Batangas • Liberica",
+        notes: ["Smoky Cacao", "Ripe Jackfruit", "Warm Spice"],
+        image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80",
+        description: "Bold, full-bodied Philippine Liberica roasted past second crack for lovers of intense, smoky, nostalgic kapeng barako.",
+        isCoffeeBean: true
+      },
+      {
+        id: 7,
+        name: "Ceramic Ribbed V60 Dripper",
+        category: "Brew Gear",
+        price: 890,
+        weight: "02 Size (1–4 Cups)",
+        roastLevel: 0,
+        roastLabel: "Artisanal Stoneware",
+        origin: "Hand-Glazed Terracotta Clay",
+        notes: ["Heat Retention", "Spiral Ribs", "Includes 40 Filters"],
+        image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=80",
+        description: "High-fired stoneware cone dripper with interior spiral ribs for optimal airflow and sweet, balanced manual pour-over extraction.",
+        isCoffeeBean: false
+      },
+      {
+        id: 8,
+        name: "Precision Gooseneck Kettle",
+        category: "Brew Gear",
+        price: 1650,
+        weight: "800ml Stainless Steel",
+        roastLevel: 0,
+        roastLabel: "Matte Espresso Finish",
+        origin: "Built-in Analog Thermometer",
+        notes: ["9mm Spout", "Ergonomic Handle", "Stovetop Safe"],
+        image: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=800&q=80",
+        description: "Counter-balanced gooseneck spout gives effortless flow-rate control for saturating coffee beds evenly without agitation.",
+        isCoffeeBean: false
+      }
+    ];
+
+    const GRIND_OPTIONS = ["Whole Bean", "Espresso (Fine)", "Pour Over / V60 (Medium-Fine)", "French Press (Coarse)"];
+
+    // -------------------- 2. STATE MANAGEMENT --------------------
+    let state = {
+      selectedCategory: "All",
+      searchQuery: "",
+      cart: [
+        { id: 1, grind: "Whole Bean", qty: 1 },
+        { id: 2, grind: "Espresso (Fine)", qty: 1 }
+      ],
+      promoApplied: false,
+      quizStep: 0,
+      quizAnswers: {},
+      brewMethod: "v60",
+      coffeeGrams: 18,
+      timerSeconds: 0,
+      timerRunning: false,
+      timerInterval: null
+    };
+
+    // -------------------- 3. INITIALIZATION --------------------
+    window.onload = function () {
+      renderProducts();
+      renderQuiz("inlineQuizContainer");
+      updateBrewCalculation();
+      updateCartUI();
+    };
+
+    // -------------------- 4. PRODUCT CATALOG & FILTERING --------------------
+    function renderRoastDots(level) {
+      if (!level) return `<span class="text-[11px] font-medium text-sage-600">Brew Hardware</span>`;
+      let dots = "";
+      for (let i = 1; i <= 5; i++) {
+        dots += `<span class="w-2 h-2 rounded-full ${i <= level ? 'bg-espresso-900' : 'bg-espresso-900/20'}"></span>`;
+      }
+      return `<div class="flex items-center gap-1" title="Roast Level ${level}/5">${dots}</div>`;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const emptyState = document.getElementById("emptyCatalogState");
+      
+      const filtered = PRODUCTS.filter(p => {
+        const matchesCat = state.selectedCategory === "All" || p.category === state.selectedCategory;
+        const q = state.searchQuery.toLowerCase().trim();
+        const matchesSearch = !q || 
+          p.name.toLowerCase().includes(q) || 
+          p.origin.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.notes.some(n => n.toLowerCase().includes(q));
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      grid.innerHTML = filtered.map(product => `
+        <article class="group bg-cream-50 rounded-3xl border border-espresso-900/10 overflow-hidden shadow-sm hover:shadow-warm-lg transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <!-- Product Image -->
+            <div onclick="openProductModal(${product.id})" class="relative h-60 overflow-hidden bg-cream-200 cursor-pointer">
+              <img 
+                src="${product.image}" 
+                onerror="this.src='https://placehold.co/600x500/3D281B/FDFBF7?text=${encodeURIComponent(product.name)}'"
+                alt="${product.name}" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-cream-50/90 backdrop-blur-xs text-espresso-900 text-[11px] font-semibold">
+                ${product.roastLabel}
+              </span>
+              <button 
+                onclick="event.stopPropagation(); openProductModal(${product.id})"
+                class="absolute bottom-3 right-3 px-3.5 py-1.5 rounded-full bg-espresso-900/90 text-cream-50 text-[11px] font-semibold opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all cursor-pointer"
+              >
+                Quick View
+              </button>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[11px] text-espresso-600 font-medium">${product.origin}</span>
+                ${renderRoastDots(product.roastLevel)}
+              </div>
+
+              <h3 onclick="openProductModal(${product.id})" class="font-editorial text-2xl font-bold text-espresso-900 group-hover:text-terracotta-600 transition-colors cursor-pointer">
+                ${product.name}
+              </h3>
+
+              <!-- Tasting Notes Tags -->
+              <div class="flex flex-wrap gap-1.5 mt-3">
+                ${product.notes.map(note => `
+                  <span class="px-2.5 py-0.5 rounded-full bg-cream-100 border border-espresso-900/10 text-espresso-800 text-[11px] font-medium">
+                    ${note}
+                  </span>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Footer -->
+          <div class="px-5 pb-5 pt-3 border-t border-espresso-900/5 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-lg font-bold text-espresso-900">₱${product.price.toLocaleString()}</span>
+              <span class="text-[11px] text-espresso-600 block">${product.weight}</span>
+            </div>
+
+            ${product.isCoffeeBean ? `
+              <button 
+                onclick="openProductModal(${product.id})" 
+                class="px-4 py-2.5 rounded-full bg-espresso-900 hover:bg-terracotta-500 text-cream-50 text-xs font-semibold transition-colors cursor-pointer"
+              >
+                Select Grind
+              </button>
+            ` : `
+              <button 
+                onclick="addToCart(${product.id}, 'Standard')" 
+                class="px-4 py-2.5 rounded-full bg-espresso-900 hover:bg-terracotta-500 text-cream-50 text-xs font-semibold transition-colors cursor-pointer"
+              >
+                + Add to Bag
+              </button>
+            `}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function filterCategory(category) {
+      state.selectedCategory = category;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        if (btn.dataset.cat === category) {
+          btn.className = "cat-btn active px-5 py-2.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap bg-espresso-900 text-cream-50 shadow-warm cursor-pointer";
+        } else {
+          btn.className = "cat-btn px-5 py-2.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap bg-cream-100 text-espresso-800 hover:bg-cream-200 cursor-pointer";
+        }
+      });
+      renderProducts();
+    }
+
+    function handleSearch(query) {
+      state.searchQuery = query;
+      const status = document.getElementById("searchStatus");
+      const queryText = document.getElementById("searchQueryText");
+      if (query.trim()) {
+        status.classList.remove("hidden");
+        status.classList.add("flex");
+        queryText.textContent = `"${query.trim()}"`;
+      } else {
+        status.classList.add("hidden");
+        status.classList.remove("flex");
+      }
+      renderProducts();
+    }
+
+    function clearSearch() {
+      state.searchQuery = "";
+      const navInput = document.getElementById("navSearchInput");
+      if (navInput) navInput.value = "";
+      handleSearch("");
+    }
+
+    function resetAllFilters() {
+      clearSearch();
+      filterCategory("All");
+    }
+
+    // -------------------- 5. PRODUCT QUICK-VIEW & GRIND MODAL --------------------
+    let activeModalGrind = "Whole Bean";
+
+    function openProductModal(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      activeModalGrind = product.isCoffeeBean ? "Whole Bean" : "Standard";
+      const modal = document.getElementById("productModal");
+      const body = document.getElementById("productModalBody");
+
+      body.innerHTML = `
+        <div class="h-64 md:h-full bg-cream-200 relative">
+          <img 
+            src="${product.image}" 
+            onerror="this.src='https://placehold.co/600x600/3D281B/FDFBF7?text=${encodeURIComponent(product.name)}'"
+            alt="${product.name}" 
+            class="w-full h-full object-cover"
+          />
+          <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-espresso-900/85 text-cream-50 text-xs font-semibold">
+            ${product.category}
+          </span>
+        </div>
+        <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div>
+            <p class="text-xs font-semibold text-terracotta-600 uppercase tracking-wider">${product.origin}</p>
+            <h3 class="font-editorial text-3xl font-bold text-espresso-900 mt-1">${product.name}</h3>
+            <p class="text-xl font-bold text-espresso-900 mt-2">₱${product.price.toLocaleString()} <span class="text-xs font-normal text-espresso-600">/ ${product.weight}</span></p>
+            
+            <p class="text-sm text-espresso-700 leading-relaxed mt-4">${product.description}</p>
+
+            <div class="flex flex-wrap gap-1.5 mt-4">
+              ${product.notes.map(n => `<span class="px-3 py-1 rounded-full bg-sage-100 text-sage-600 text-xs font-medium">${n}</span>`).join("")}
+            </div>
+
+            ${product.isCoffeeBean ? `
+              <div class="mt-6">
+                <label class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-2.5">Choose Grind Setting</label>
+                <div class="grid grid-cols-2 gap-2">
+                  ${GRIND_OPTIONS.map((g, idx) => `
+                    <button 
+                      type="button"
+                      onclick="selectModalGrind(this, '${g}')"
+                      class="grind-option-btn px-3 py-2.5 rounded-xl text-xs font-medium border text-left transition-all cursor-pointer ${idx === 0 ? 'bg-espresso-900 text-cream-50 border-espresso-900' : 'bg-cream-100 text-espresso-800 border-espresso-900/15 hover:border-espresso-900'}"
+                    >
+                      ${g}
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+            ` : ""}
+          </div>
+
+          <button 
+            onclick="addToCart(${product.id}, activeModalGrind); closeProductModal();" 
+            class="w-full py-3.5 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm shadow-warm transition-all cursor-pointer"
+          >
+            Add to Bag — ₱${product.price.toLocaleString()}
+          </button>
+        </div>
+      `;
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function selectModalGrind(btn, grind) {
+      activeModalGrind = grind;
+      document.querySelectorAll(".grind-option-btn").forEach(b => {
+        b.className = "grind-option-btn px-3 py-2.5 rounded-xl text-xs font-medium border text-left transition-all cursor-pointer bg-cream-100 text-espresso-800 border-espresso-900/15 hover:border-espresso-900";
+      });
+      btn.className = "grind-option-btn px-3 py-2.5 rounded-xl text-xs font-medium border text-left transition-all cursor-pointer bg-espresso-900 text-cream-50 border-espresso-900";
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById("productModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // -------------------- 6. INTERACTIVE COFFEE MATCHER QUIZ --------------------
+    const QUIZ_QUESTIONS = [
+      {
+        key: "brew",
+        question: "How do you usually brew your coffee at home?",
+        options: [
+          { label: "Pour Over / Drip Filter", desc: "Clean, aromatic, and nuanced", value: "pourover" },
+          { label: "Espresso Machine / Moka Pot", desc: "Rich, concentrated, with crema", value: "espresso" },
+          { label: "French Press / Immersion", desc: "Full-bodied and comforting", value: "french" },
+          { label: "Iced / Ready-to-Drink", desc: "Chilled, smooth, grab-and-go", value: "cold" }
+        ]
+      },
+      {
+        key: "flavor",
+        question: "Which flavor notes make your palate happiest?",
+        options: [
+          { label: "Bright, Fruity & Floral", desc: "Honey, citrus blossom, red apple", value: "bright" },
+          { label: "Rich Chocolate & Nutty", desc: "Dark cacao, hazelnut, caramel", value: "chocolate" },
+          { label: "Bold, Smoky & Traditional", desc: "Spiced cacao, molasses, jackfruit", value: "bold" }
+        ]
+      },
+      {
+        key: "caffeine",
+        question: "What kind of energy lift are you looking for?",
+        options: [
+          { label: "Smooth All-Day Sipper", desc: "Balanced clarity without jitters", value: "balanced" },
+          { label: "Strong Morning Kickstart", desc: "High intensity & deep body", value: "strong" }
+        ]
+      }
+    ];
+
+    function getQuizRecommendation(answers) {
+      if (answers.brew === "cold") return { product: PRODUCTS[3], grind: "Standard", reason: "Steeped 18 hours for ultra-smooth, low-acid refreshment over ice." };
+      if (answers.flavor === "bold" || (answers.caffeine === "strong" && answers.brew === "french")) {
+        return { product: PRODUCTS[5], grind: "French Press (Coarse)", reason: "Philippine Liberica roasted dark for bold, smoky cacao richness." };
+      }
+      if (answers.brew === "espresso" || answers.flavor === "chocolate") {
+        return { product: PRODUCTS[1], grind: "Espresso (Fine)", reason: "Velvety dark chocolate and toasted hazelnut notes with lush crema." };
+      }
+      if (answers.flavor === "bright" && answers.caffeine === "balanced") {
+        return { product: PRODUCTS[2], grind: "Pour Over / V60 (Medium-Fine)", reason: "High-altitude Sagada washed lots with crisp red apple and jasmine clarity." };
+      }
+      return { product: PRODUCTS[0], grind: "Pour Over / V60 (Medium-Fine)", reason: "Sweet wild honey and calamansi blossom notes that shine in manual brews." };
+    }
+
+    function renderQuiz(containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      if (state.quizStep >= QUIZ_QUESTIONS.length) {
+        const rec = getQuizRecommendation(state.quizAnswers);
+        container.innerHTML = `
+          <div class="animate-fade-up">
+            <div class="flex items-center justify-between border-b border-espresso-900/10 pb-4 mb-6">
+              <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-600 text-xs font-bold uppercase tracking-wider">Your Perfect Match</span>
+              <button onclick="resetQuiz()" class="text-xs font-semibold text-espresso-600 hover:text-terracotta-600 underline cursor-pointer">Retake Quiz</button>
+            </div>
+            <div class="grid sm:grid-cols-12 gap-6 items-center">
+              <div class="sm:col-span-5">
+                <img src="${rec.product.image}" onerror="this.src='https://placehold.co/400x400/3D281B/FDFBF7?text=Your+Match'" alt="${rec.product.name}" class="w-full h-52 object-cover rounded-2xl shadow-warm" />
+              </div>
+              <div class="sm:col-span-7 space-y-3">
+                <span class="text-xs text-espresso-600 font-medium">${rec.product.origin}</span>
+                <h3 class="font-editorial text-3xl font-bold text-espresso-900">${rec.product.name}</h3>
+                <p class="text-sm text-espresso-700 leading-relaxed">${rec.reason}</p>
+                <div class="flex flex-wrap gap-1.5">
+                  ${rec.product.notes.map(n => `<span class="px-2.5 py-0.5 rounded-full bg-cream-100 text-espresso-800 text-xs font-medium">${n}</span>`).join("")}
+                </div>
+                <div class="pt-3 flex flex-wrap items-center gap-3">
+                  <button onclick="addToCart(${rec.product.id}, '${rec.grind}'); closeQuizModal();" class="px-6 py-3 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold shadow-warm transition-all cursor-pointer">
+                    Add Recommendation to Cart — ₱${rec.product.price}
+                  </button>
+                  <span class="text-xs text-espresso-600">Recommended Grind: <strong>${rec.grind}</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const currentQ = QUIZ_QUESTIONS[state.quizStep];
+      const progressPct = ((state.quizStep + 1) / QUIZ_QUESTIONS.length) * 100;
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex items-center justify-between text-xs font-semibold text-espresso-600">
+            <span>Question ${state.quizStep + 1} of ${QUIZ_QUESTIONS.length}</span>
+            <span>${Math.round(progressPct)}% Complete</span>
+          </div>
+          <div class="w-full h-1.5 bg-cream-200 rounded-full overflow-hidden">
+            <div class="h-full bg-terracotta-500 transition-all duration-300" style="width: ${progressPct}%"></div>
+          </div>
+
+          <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-espresso-900">${currentQ.question}</h3>
+
+          <div class="grid sm:grid-cols-2 gap-3.5">
+            ${currentQ.options.map(opt => `
+              <button 
+                onclick="answerQuiz('${currentQ.key}', '${opt.value}')" 
+                class="p-4 rounded-2xl border border-espresso-900/15 bg-cream-100/50 hover:bg-espresso-900 hover:text-cream-50 hover:border-espresso-900 text-left transition-all group cursor-pointer"
+              >
+                <p class="font-semibold text-sm">${opt.label}</p>
+                <p class="text-xs text-espresso-600 group-hover:text-cream-200 mt-1">${opt.desc}</p>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function answerQuiz(key, value) {
+      state.quizAnswers[key] = value;
+      state.quizStep++;
+      renderQuiz("inlineQuizContainer");
+      renderQuiz("modalQuizContainer");
+    }
+
+    function resetQuiz() {
+      state.quizStep = 0;
+      state.quizAnswers = {};
+      renderQuiz("inlineQuizContainer");
+      renderQuiz("modalQuizContainer");
+    }
+
+    function openQuizModal() {
+      renderQuiz("modalQuizContainer");
+      const modal = document.getElementById("quizModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeQuizModal() {
+      const modal = document.getElementById("quizModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // -------------------- 7. BREW RATIO CALCULATOR & LIVE TIMER --------------------
+    const BREW_SPECS = {
+      v60: {
+        title: "V60 Pour Over Recipe",
+        ratio: 16,
+        grind: "Medium-Fine",
+        temp: "93°C",
+        totalSeconds: 165,
+        steps: [
+          { until: 45, badge: "Phase 1: Bloom", text: "Pour 2x coffee weight in water in gentle spirals and swirl to saturate all grounds." },
+          { until: 105, badge: "Phase 2: First Pour", text: "Pour steadily in concentric circles up to 60% of total water weight." },
+          { until: 165, badge: "Phase 3: Final Drawdown", text: "Top up to 100% water weight, give a gentle swirl, and let drawdown finish." }
+        ]
+      },
+      french: {
+        title: "French Press Immersion",
+        ratio: 15,
+        grind: "Coarse",
+        temp: "95°C",
+        totalSeconds: 240,
+        steps: [
+          { until: 60, badge: "Phase 1: Saturation", text: "Pour all hot water evenly over coarse grounds and place lid on top without plunging." },
+          { until: 210, badge: "Phase 2: Steep & Settle", text: "Let coffee steep undisturbed. At 3:30, gently break the crust with a spoon." },
+          { until: 240, badge: "Phase 3: Gentle Press", text: "Press plunger slowly down just to the surface and decant immediately." }
+        ]
+      },
+      aeropress: {
+        title: "AeroPress Classic Recipe",
+        ratio: 14,
+        grind: "Fine-Medium",
+        temp: "90°C",
+        totalSeconds: 120,
+        steps: [
+          { until: 30, badge: "Phase 1: Pour & Stir", text: "Add water, stir briskly 10 times, and insert plunger slightly to create a vacuum seal." },
+          { until: 90, badge: "Phase 2: Steep", text: "Allow rich extraction to develop while preparing your mug." },
+          { until: 120, badge: "Phase 3: Steady Plunge", text: "Apply gentle, steady downward pressure for 30 seconds until you hear a hiss." }
+        ]
+      },
+      espresso: {
+        title: "Double Espresso Dial-In",
+        ratio: 2,
+        grind: "Extra Fine",
+        temp: "93°C",
+        totalSeconds: 30,
+        steps: [
+          { until: 8, badge: "Phase 1: Pre-Infusion", text: "Low-pressure saturation begins; look for first dark drops forming on basket." },
+          { until: 22, badge: "Phase 2: Honey Stream", text: "Steady, warm honey-like flow with rich hazelnut tiger-striping." },
+          { until: 30, badge: "Phase 3: Blonding Cut", text: "Stop shot right as stream turns pale gold to preserve peak sweetness." }
+        ]
+      }
+    };
+
+    function selectBrewMethod(method) {
+      state.brewMethod = method;
+      document.querySelectorAll(".brew-method-btn").forEach(btn => {
+        if (btn.dataset.brew === method) {
+          btn.className = "brew-method-btn active py-3 px-3 rounded-2xl text-xs font-semibold bg-espresso-900 text-cream-50 shadow-warm transition-all cursor-pointer";
+        } else {
+          btn.className = "brew-method-btn py-3 px-3 rounded-2xl text-xs font-semibold bg-cream-50 text-espresso-800 border border-espresso-900/10 hover:bg-cream-200 transition-all cursor-pointer";
+        }
+      });
+      resetBrewTimer();
+      updateBrewCalculation();
+    }
+
+    function updateBrewCalculation() {
+      const slider = document.getElementById("coffeeDoseSlider");
+      state.coffeeGrams = parseInt(slider.value, 10);
+      const spec = BREW_SPECS[state.brewMethod];
+      const waterMl = state.coffeeGrams * spec.ratio;
+      const cups = Math.max(1, Math.round(state.coffeeGrams / 16));
+
+      document.getElementById("doseDisplay").textContent = state.coffeeGrams;
+      document.getElementById("cupsDisplay").textContent = state.brewMethod === "espresso" ? `${Math.round(state.coffeeGrams / 18) || 1} Double Shot` : `${cups} Cup${cups > 1 ? 's' : ''}`;
+      document.getElementById("calcCoffeeGrams").textContent = `${state.coffeeGrams}g`;
+      document.getElementById("calcGrindTip").textContent = spec.grind;
+      document.getElementById("calcWaterGrams").textContent = `${waterMl}ml`;
+      document.getElementById("calcRatioLabel").textContent = `1:${spec.ratio} Ratio`;
+      document.getElementById("calcWaterTemp").textContent = spec.temp;
+
+      const mins = Math.floor(spec.totalSeconds / 60);
+      const secs = String(spec.totalSeconds % 60).padStart(2, "0");
+      document.getElementById("calcTargetTime").textContent = `${mins}:${secs} Total`;
+      document.getElementById("timerMethodTitle").textContent = spec.title;
+
+      if (!state.timerRunning && state.timerSeconds === 0) {
+        document.getElementById("timerStepInstruction").textContent = `Add ${state.coffeeGrams}g ${spec.grind.toLowerCase()} coffee, prepare ${waterMl}ml water at ${spec.temp}, and press Start.`;
+      }
+    }
+
+    function toggleBrewTimer() {
+      const btn = document.getElementById("timerStartBtn");
+      if (state.timerRunning) {
+        clearInterval(state.timerInterval);
+        state.timerRunning = false;
+        btn.textContent = "Resume Timer";
+      } else {
+        state.timerRunning = true;
+        btn.textContent = "Pause Timer";
+        state.timerInterval = setInterval(() => {
+          state.timerSeconds++;
+          renderTimerTick();
+        }, 1000);
+        renderTimerTick();
+      }
+    }
+
+    function renderTimerTick() {
+      const spec = BREW_SPECS[state.brewMethod];
+      const mins = String(Math.floor(state.timerSeconds / 60)).padStart(2, "0");
+      const secs = String(state.timerSeconds % 60).padStart(2, "0");
+      document.getElementById("timerClockDisplay").textContent = `${mins}:${secs}`;
+
+      const pct = Math.min(100, (state.timerSeconds / spec.totalSeconds) * 100);
+      document.getElementById("timerProgressBar").style.width = `${pct}%`;
+
+      if (state.timerSeconds >= spec.totalSeconds) {
+        clearInterval(state.timerInterval);
+        state.timerRunning = false;
+        document.getElementById("timerStartBtn").textContent = "Brew Complete!";
+        document.getElementById("timerPhaseBadge").textContent = "Extraction Complete";
+        document.getElementById("timerStepInstruction").textContent = "Your brew is ready! Swirl gently, pour into your favorite mug, and enjoy.";
+        return;
+      }
+
+      const activeStep = spec.steps.find(s => state.timerSeconds < s.until) || spec.steps[spec.steps.length - 1];
+      document.getElementById("timerPhaseBadge").textContent = activeStep.badge;
+      document.getElementById("timerStepInstruction").textContent = activeStep.text;
+    }
+
+    function resetBrewTimer() {
+      clearInterval(state.timerInterval);
+      state.timerRunning = false;
+      state.timerSeconds = 0;
+      document.getElementById("timerClockDisplay").textContent = "00:00";
+      document.getElementById("timerProgressBar").style.width = "0%";
+      document.getElementById("timerStartBtn").textContent = "Start Brew Timer";
+      document.getElementById("timerPhaseBadge").textContent = "Ready to Brew";
+      updateBrewCalculation();
+    }
+
+    // -------------------- 8. SHOPPING CART & CHECKOUT --------------------
+    function addToCart(productId, grind = "Whole Bean") {
+      const existing = state.cart.find(item => item.id === productId && item.grind === grind);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: productId, grind, qty: 1 });
+      }
+      updateCartUI();
+      const prod = PRODUCTS.find(p => p.id === productId);
+      showToast(`Added ${prod ? prod.name : 'item'} (${grind}) to bag`);
+    }
+
+    function updateCartQty(index, delta) {
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function removeCartItem(index) {
+      state.cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function applyPromoCode() {
+      const input = document.getElementById("promoCodeInput");
+      const feedback = document.getElementById("promoFeedback");
+      const code = input.value.trim().toUpperCase();
+
+      feedback.classList.remove("hidden");
+      if (code === "FIRSTBREW") {
+        state.promoApplied = true;
+        feedback.textContent = "✓ Code FIRSTBREW applied! 10% roastery discount active.";
+        feedback.className = "text-[11px] mt-1.5 text-sage-600 font-semibold";
+      } else {
+        state.promoApplied = false;
+        feedback.textContent = "Invalid promo code. Try FIRSTBREW for 10% off.";
+        feedback.className = "text-[11px] mt-1.5 text-terracotta-600 font-medium";
+      }
+      updateCartUI();
+    }
+
+    function calculateCartTotals() {
+      const subtotal = state.cart.reduce((sum, item) => {
+        const prod = PRODUCTS.find(p => p.id === item.id);
+        return sum + (prod ? prod.price * item.qty : 0);
+      }, 0);
+
+      const discount = state.promoApplied ? Math.round(subtotal * 0.1) : 0;
+      const afterDiscount = subtotal - discount;
+      const shipping = subtotal === 0 ? 0 : (afterDiscount >= 1500 ? 0 : 100);
+      const total = afterDiscount + shipping;
+
+      return { subtotal, discount, shipping, total };
+    }
+
+    function updateCartUI() {
+      const totalItems = state.cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById("cartBadge").textContent = totalItems;
+
+      const container = document.getElementById("cartItemsContainer");
+      const checkoutBtn = document.getElementById("checkoutBtn");
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16 space-y-3">
+            <p class="font-editorial text-2xl font-bold text-espresso-900">Your coffee bag is empty</p>
+            <p class="text-xs text-espresso-600">Explore our single origins and espresso blends to start your order.</p>
+            <button onclick="toggleCart(false)" class="mt-2 px-5 py-2.5 rounded-full bg-espresso-900 text-cream-50 text-xs font-semibold cursor-pointer">
+              Browse Roasts
+            </button>
+          </div>
+        `;
+        checkoutBtn.disabled = true;
+      } else {
+        checkoutBtn.disabled = false;
+        container.innerHTML = state.cart.map((item, idx) => {
+          const prod = PRODUCTS.find(p => p.id === item.id);
+          if (!prod) return "";
+          return `
+            <div class="flex gap-3.5 p-3.5 rounded-2xl bg-cream-100/70 border border-espresso-900/10">
+              <img src="${prod.image}" onerror="this.src='https://placehold.co/120x120/3D281B/FDFBF7?text=Coffee'" alt="${prod.name}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+              <div class="flex-1 min-w-0">
+                <div class="flex justify-between items-start gap-2">
+                  <h4 class="font-editorial text-lg font-bold text-espresso-900 truncate">${prod.name}</h4>
+                  <button onclick="removeCartItem(${idx})" aria-label="Remove item" class="text-xs text-espresso-600 hover:text-terracotta-600 cursor-pointer">✕</button>
+                </div>
+                <p class="text-[11px] text-espresso-600">${item.grind} • ${prod.weight}</p>
+                <div class="flex items-center justify-between mt-2.5">
+                  <div class="inline-flex items-center rounded-full bg-cream-50 border border-espresso-900/15">
+                    <button onclick="updateCartQty(${idx}, -1)" class="w-7 h-7 flex items-center justify-center text-xs font-bold hover:text-terracotta-600 cursor-pointer">−</button>
+                    <span class="px-2 text-xs font-semibold">${item.qty}</span>
+                    <button onclick="updateCartQty(${idx}, 1)" class="w-7 h-7 flex items-center justify-center text-xs font-bold hover:text-terracotta-600 cursor-pointer">+</button>
+                  </div>
+                  <span class="text-sm font-bold text-espresso-900">₱${(prod.price * item.qty).toLocaleString()}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const { subtotal, discount, shipping, total } = calculateCartTotals();
+      document.getElementById("cartSubtotal").textContent = `₱${subtotal.toLocaleString()}`;
+      
+      const discountRow = document.getElementById("discountRow");
+      if (discount > 0) {
+        discountRow.classList.remove("hidden");
+        discountRow.classList.add("flex");
+        document.getElementById("cartDiscount").textContent = `-₱${discount.toLocaleString()}`;
+      } else {
+        discountRow.classList.add("hidden");
+        discountRow.classList.remove("flex");
+      }
+
+      document.getElementById("cartShipping").textContent = shipping === 0 && subtotal > 0 ? "FREE" : `₱${shipping}`;
+      document.getElementById("cartTotal").textContent = `₱${total.toLocaleString()}`;
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById("cartDrawer");
+      const overlay = document.getElementById("cartOverlay");
+      if (open) {
+        overlay.classList.remove("hidden");
+        drawer.classList.remove("translate-x-full");
+      } else {
+        overlay.classList.add("hidden");
+        drawer.classList.add("translate-x-full");
+      }
+    }
+
+    // -------------------- 9. CHECKOUT & ORDER RECEIPT --------------------
+    function openCheckoutModal() {
+      toggleCart(false);
+      const { total } = calculateCartTotals();
+      const modal = document.getElementById("checkoutModal");
+      const content = document.getElementById("checkoutContent");
+
+      content.innerHTML = `
+        <div class="space-y-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-terracotta-600">Roastery Checkout</span>
+            <h3 class="font-editorial text-3xl font-bold text-espresso-900 mt-1">Delivery Details</h3>
+          </div>
+          <form onsubmit="submitSimulatedOrder(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-espresso-800 mb-1">Full Name</label>
+              <input type="text" id="custName" required placeholder="Juan Dela Cruz" class="w-full px-4 py-2.5 rounded-xl bg-cream-100 border border-espresso-900/15 text-sm focus:outline-none focus:border-terracotta-500" />
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-espresso-800 mb-1">Email for Roast Tracking</label>
+                <input type="email" id="custEmail" required placeholder="juan@email.com" class="w-full px-4 py-2.5 rounded-xl bg-cream-100 border border-espresso-900/15 text-sm focus:outline-none focus:border-terracotta-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-espresso-800 mb-1">Mobile Number</label>
+                <input type="tel" required placeholder="0917 123 4567" class="w-full px-4 py-2.5 rounded-xl bg-cream-100 border border-espresso-900/15 text-sm focus:outline-none focus:border-terracotta-500" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-espresso-800 mb-1">Delivery Address</label>
+              <input type="text" id="custAddress" required placeholder="Street, Barangay, City" class="w-full px-4 py-2.5 rounded-xl bg-cream-100 border border-espresso-900/15 text-sm focus:outline-none focus:border-terracotta-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-espresso-800 mb-1">Payment Method</label>
+              <select class="w-full px-4 py-2.5 rounded-xl bg-cream-100 border border-espresso-900/15 text-sm focus:outline-none focus:border-terracotta-500">
+                <option>GCash / Maya Instant QR</option>
+                <option>Credit / Debit Card</option>
+                <option>Cash on Delivery (COD)</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full py-3.5 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm shadow-warm transition-all cursor-pointer">
+              Place Order — ₱${total.toLocaleString()}
+            </button>
+          </form>
+        </div>
+      `;
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function submitSimulatedOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById("custName").value;
+      const address = document.getElementById("custAddress").value;
+      const { total } = calculateCartTotals();
+      const orderNum = "KC-" + Math.floor(100000 + Math.random() * 900000);
+
+      const itemsSummary = state.cart.map(item => {
+        const p = PRODUCTS.find(x => x.id === item.id);
+        return `<li class="flex justify-between text-xs py-1"><span>${item.qty}x ${p.name} (${item.grind})</span><strong>₱${(p.price * item.qty).toLocaleString()}</strong></li>`;
+      }).join("");
+
+      document.getElementById("checkoutContent").innerHTML = `
+        <div class="text-center space-y-4 py-2">
+          <div class="w-14 h-14 rounded-full bg-sage-100 text-sage-600 flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-sage-600">Order Confirmed • ${orderNum}</span>
+            <h3 class="font-editorial text-3xl font-bold text-espresso-900 mt-1">Thank You, ${name}!</h3>
+            <p class="text-xs text-espresso-600 mt-1">Our roasters are scheduling your small-batch roast for dispatch to <strong>${address}</strong>.</p>
+          </div>
+
+          <div class="bg-cream-100/80 rounded-2xl p-4 text-left border border-espresso-900/10 space-y-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-espresso-600">Order Receipt</p>
+            <ul class="divide-y divide-espresso-900/10">${itemsSummary}</ul>
+            <div class="pt-2 border-t border-espresso-900/15 flex justify-between text-sm font-bold text-espresso-900">
+              <span>Total Paid</span>
+              <span>₱${total.toLocaleString()}</span>
+            </div>
+          </div>
+
+          <button onclick="closeCheckoutModal()" class="w-full py-3 rounded-full bg-espresso-900 text-cream-50 text-xs font-semibold hover:bg-terracotta-500 transition-colors cursor-pointer">
+            Continue Exploring
+          </button>
+        </div>
+      `;
+
+      state.cart = [];
+      state.promoApplied = false;
+      updateCartUI();
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById("checkoutModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // -------------------- 10. UI HELPERS (MOBILE MENU, TOAST, NEWSLETTER) --------------------
+    function toggleMobileMenu() {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    }
+
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById("newsletterEmail");
+      showToast(`Subscribed ${input.value}! Use code FIRSTBREW at checkout.`);
+      input.value = "";
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById("toastContainer");
+      document.getElementById("toastMessage").textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-4");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-4");
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
